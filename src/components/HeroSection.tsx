@@ -5,7 +5,7 @@ const HeroSection = () => {
   return (
     <section
       id="inicio"
-      className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-16 md:pt-20"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 md:pt-20"
     >
       {/* Background */}
       <div className="absolute inset-0">

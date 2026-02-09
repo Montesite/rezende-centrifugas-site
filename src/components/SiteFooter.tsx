@@ -1,12 +1,12 @@
+import logo from "@/assets/logo.png";
+
 const SiteFooter = () => {
   return (
     <footer className="bg-primary py-10 border-t border-primary-foreground/10">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
-            <h3 className="font-heading font-bold text-primary-foreground text-lg mb-3">
-              Rezende Centrífugas
-            </h3>
+            <img src={logo} alt="Rezende Centrífugas" className="h-10 w-auto mb-3 brightness-0 invert" />
             <p className="text-primary-foreground/60 text-sm leading-relaxed">
               A solução perto do cliente. Mais de 35 anos de experiência em centrífugas industriais.
             </p>
