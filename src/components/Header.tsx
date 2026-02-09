@@ -30,14 +30,6 @@ const Header = () => {
               {link.label}
             </a>
           ))}
-          <a
-            href="https://wa.me/5500000000000"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-accent text-accent-foreground px-5 py-2 rounded-md text-sm font-semibold hover:bg-gold-light transition-colors"
-          >
-            Fale conosco
-          </a>
         </nav>
 
         {/* Mobile toggle */}
@@ -63,16 +55,6 @@ const Header = () => {
               {link.label}
             </a>
           ))}
-          <div className="px-6 pt-2">
-            <a
-              href="https://wa.me/5500000000000"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-center bg-accent text-accent-foreground px-5 py-2.5 rounded-md text-sm font-semibold hover:bg-gold-light transition-colors"
-            >
-              Fale conosco
-            </a>
-          </div>
         </nav>
       )}
     </header>
