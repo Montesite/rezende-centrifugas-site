@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 import workTubularBranca from "@/assets/work-centrifuga-tubular-branca.png";
 import workDecanter3400 from "@/assets/work-decanter-3400.png";
@@ -61,7 +61,17 @@ const portfolioItems = [
 ];
 
 const PortfolioSection = () => {
-  const [selectedItem, setSelectedItem] = useState<typeof portfolioItems[0] | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const selectedItem = selectedIndex !== null ? portfolioItems[selectedIndex] : null;
+
+  const goNext = useCallback(() => {
+    setSelectedIndex((prev) => (prev !== null ? (prev + 1) % portfolioItems.length : 0));
+  }, []);
+
+  const goPrev = useCallback(() => {
+    setSelectedIndex((prev) => (prev !== null ? (prev - 1 + portfolioItems.length) % portfolioItems.length : 0));
+  }, []);
 
   return (
     <section id="trabalhos" className="py-20 bg-muted/30">
@@ -90,7 +100,7 @@ const PortfolioSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
               className="group relative bg-card rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 border border-border cursor-pointer"
-              onClick={() => setSelectedItem(item)}
+              onClick={() => setSelectedIndex(index)}
             >
               <div className="aspect-[4/3] overflow-hidden">
                 <img
@@ -122,9 +132,28 @@ const PortfolioSection = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-            onClick={() => setSelectedItem(null)}
+            onClick={() => setSelectedIndex(null)}
           >
+            {/* Prev arrow */}
+            <button
+              onClick={(e) => { e.stopPropagation(); goPrev(); }}
+              className="absolute left-4 z-10 bg-foreground/60 hover:bg-foreground text-background rounded-full p-2 transition-colors"
+              aria-label="Foto anterior"
+            >
+              <ChevronLeft size={28} />
+            </button>
+
+            {/* Next arrow */}
+            <button
+              onClick={(e) => { e.stopPropagation(); goNext(); }}
+              className="absolute right-4 z-10 bg-foreground/60 hover:bg-foreground text-background rounded-full p-2 transition-colors"
+              aria-label="Próxima foto"
+            >
+              <ChevronRight size={28} />
+            </button>
+
             <motion.div
+              key={selectedIndex}
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
@@ -133,7 +162,7 @@ const PortfolioSection = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <button
-                onClick={() => setSelectedItem(null)}
+                onClick={() => setSelectedIndex(null)}
                 className="absolute -top-2 -right-2 z-10 bg-foreground/80 hover:bg-foreground text-background rounded-full p-2 transition-colors"
                 aria-label="Fechar"
               >
