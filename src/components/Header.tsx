@@ -17,7 +17,7 @@ const Header = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-md border-b border-primary-foreground/10">
       <div className="container mx-auto flex items-center justify-between h-16 md:h-20 px-4">
         <a href="#inicio">
-          <img src={logo} alt="Rezende Centrífugas" className="h-14 md:h-16 w-auto rounded-md" />
+          <img src={logo} alt="Rezende Centrífugas" className="h-14 md:h-16 w-auto" />
         </a>
 
         {/* Desktop nav */}
