@@ -6,7 +6,7 @@ const SiteFooter = () => {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
-            <img src={logo} alt="Rezende Centrífugas" className="h-12 w-auto mb-3 rounded-md" />
+            <img src={logo} alt="Rezende Centrífugas" className="h-16 w-auto mb-3" />
             <p className="text-primary-foreground/60 text-sm leading-relaxed">
               A solução perto do cliente. Mais de 35 anos de experiência em centrífugas industriais.
             </p>
