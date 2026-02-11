@@ -25,7 +25,7 @@ const CtaSection = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://wa.me/5500000000000"
+              href="https://wa.me/5511971459905"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center bg-accent text-accent-foreground px-8 py-3.5 rounded-md font-heading font-semibold text-sm hover:brightness-110 transition-all"
