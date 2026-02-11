@@ -102,11 +102,12 @@ const PortfolioSection = () => {
               className="group relative bg-card rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 border border-border cursor-pointer"
               onClick={() => setSelectedIndex(index)}
             >
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[4/3] overflow-hidden bg-muted">
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                  style={{ imageOrientation: "from-image" }}
                   loading="lazy"
                 />
               </div>
