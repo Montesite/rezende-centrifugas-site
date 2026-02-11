@@ -1,4 +1,6 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
 
 import workTubularBranca from "@/assets/work-centrifuga-tubular-branca.png";
 import workDecanter3400 from "@/assets/work-decanter-3400.png";
@@ -59,6 +61,8 @@ const portfolioItems = [
 ];
 
 const PortfolioSection = () => {
+  const [selectedItem, setSelectedItem] = useState<typeof portfolioItems[0] | null>(null);
+
   return (
     <section id="trabalhos" className="py-20 bg-muted/30">
       <div className="container mx-auto px-4">
@@ -85,7 +89,8 @@ const PortfolioSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="group relative bg-card rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 border border-border"
+              className="group relative bg-card rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 border border-border cursor-pointer"
+              onClick={() => setSelectedItem(item)}
             >
               <div className="aspect-[4/3] overflow-hidden">
                 <img
@@ -107,6 +112,50 @@ const PortfolioSection = () => {
           ))}
         </div>
       </div>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {selectedItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+            onClick={() => setSelectedItem(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setSelectedItem(null)}
+                className="absolute -top-2 -right-2 z-10 bg-foreground/80 hover:bg-foreground text-background rounded-full p-2 transition-colors"
+                aria-label="Fechar"
+              >
+                <X size={20} />
+              </button>
+              <img
+                src={selectedItem.image}
+                alt={selectedItem.title}
+                className="max-h-[75vh] w-auto max-w-full object-contain rounded-lg"
+              />
+              <div className="mt-4 text-center">
+                <h3 className="font-heading font-semibold text-white text-lg">
+                  {selectedItem.title}
+                </h3>
+                <p className="text-white/70 text-sm mt-1">
+                  {selectedItem.description}
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
