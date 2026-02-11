@@ -24,7 +24,7 @@ const contactInfo = [
     icon: Phone,
     label: "WhatsApp",
     value: "Fale conosco pelo WhatsApp",
-    href: "https://wa.me/5500000000000",
+    href: "https://wa.me/5511971459905",
   },
 ];
 
