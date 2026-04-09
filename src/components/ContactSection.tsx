@@ -5,8 +5,8 @@ const contactInfo = [
   {
     icon: Mail,
     label: "E-mail",
-    value: "contato@rezendecentrifugas.com.br",
-    href: "mailto:contato@rezendecentrifugas.com.br",
+    value: "engenharia.rezende@outlook.com",
+    href: "mailto:engenharia.rezende@outlook.com",
   },
   {
     icon: MapPin,
