@@ -28,7 +28,7 @@ const SiteFooter = () => {
               Contato
             </h3>
             <ul className="space-y-2 text-sm text-primary-foreground/60">
-              <li>contato@rezendecentrifugas.com.br</li>
+              <li>engenharia.rezende@outlook.com</li>
               <li>Rua Prof. Oswaldo Quirino Simões, 290</li>
               <li>Segunda a sexta, 8h às 17h</li>
             </ul>
